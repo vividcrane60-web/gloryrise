@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>GloryRise</title><link rel='stylesheet' href='style.css'><link rel="icon" type="image/png" href="favicon.png"></head><body><header>
+  <div class="nav">
+    <a href="index.html" class="logo">🎄 Glory<span>Rise</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="modes.html">Режимы игры</a>
+      <a href="team.html">Команда</a>
+      <a href="rules.html">Правила</a>
+      <a href="shorts.html">▶️ GloryTube</a><a href="donate.html">Донат</a>
+    </nav>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="https://t.me/GloryRiseanotherworld" target="_blank" class="btn btn-out">ТГ Канал</a>
+      <a href="connect.html?mode=Общий вход" class="btn">Играть</a>
+    </div>
+  </div>
+<div class="garland"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div></header><main><div class="card" style="max-width:680px; margin:20px auto; border:2px solid var(--red); text-align:center;">
+  <span class="tag" style="margin:0 auto 14px;">Вход на сервер</span>
+  <h1>Режим: <span id="mode-name">GloryRise</span></h1>
+  <p>Скопируй IP-адрес ниже, добавь сервер в список в Minecraft и выбери нужный портал в лобби!</p>
+  <div class="ip-box" style="margin:14px auto 24px;">
+    <span class="ip-code">anotherworld.minerent.io</span>
+    <button class="btn" id="cp-btn" onclick="cp()">Скопировать IP</button>
+  </div>
+  <ul class="list" style="text-align:left;">
+    <li><b>Шаг 1:</b> Открой Minecraft Java Edition (версия 1.21.11).</li>
+    <li><b>Шаг 2:</b> Нажми «Сетевая игра» → «Добавить» → вставь <b>anotherworld.minerent.io</b>.</li>
+    <li><b>Шаг 3:</b> Зайди на сервер и выбери режим через компас или NPC-персонажа.</li>
+    <li><b>Создатель сервера:</b> Yusa (по всем вопросам обращайся в чате или на ивентах).</li>
+  </ul>
+  <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+    <a href="modes.html" class="btn btn-out">Гайд по режимам</a>
+    <a href="index.html" class="btn">На главную</a>
+  </div>
+</div>
+<script>
+const params = new URLSearchParams(location.search);
+if (params.get('mode')) document.getElementById('mode-name').textContent = params.get('mode');
+function cp() {
+  navigator.clipboard.writeText('anotherworld.minerent.io');
+  const b = document.getElementById('cp-btn');
+  b.textContent = 'IP скопирован!';
+  setTimeout(function(){ b.textContent = 'Скопировать IP'; }, 2000);
+}
+</script></main><footer>
+  <div style="margin-bottom:10px;">
+    <a href="https://t.me/GloryRiseanotherworld" target="_blank" style="color:var(--red); text-decoration:none; font-weight:700; margin:0 12px;">📢 Telegram-канал сервера</a>
+    <a href="https://t.me/RAZZY_V3" target="_blank" style="color:#fda4af; text-decoration:none; font-weight:700; margin:0 12px;">💬 Telegram тех. админа (RAZZY)</a>
+  </div>
+  © 2026 <b>GloryRise</b> — IP: <b>anotherworld.minerent.io</b> | Владелец: <b>Yusa</b>
+</footer><canvas id="snow-canvas"></canvas>
+<script>
+(function(){
+  const c = document.getElementById('snow-canvas');
+  const ctx = c.getContext('2d');
+  let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
+  window.addEventListener('resize', () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
+  const flakes = Array.from({length: 85}, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    r: Math.random() * 2.8 + 1.2, d: Math.random() * 1.2 + 0.4, a: Math.random() * 6.28
+  }));
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+    ctx.beginPath();
+    for (const f of flakes) {
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      f.y += f.d; f.x += Math.sin(f.a += 0.015) * 0.6;
+      if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+    }
+    ctx.fill();
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body></html>

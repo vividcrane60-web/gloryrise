@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>GloryRise</title><link rel='stylesheet' href='style.css'><link rel="icon" type="image/png" href="favicon.png"></head><body><header>
+  <div class="nav">
+    <a href="index.html" class="logo">🎄 Glory<span>Rise</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="modes.html">Режимы игры</a>
+      <a href="team.html">Команда</a>
+      <a href="rules.html">Правила</a>
+      <a href="shorts.html">▶️ GloryTube</a><a href="donate.html">Донат</a>
+    </nav>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="https://t.me/GloryRiseanotherworld" target="_blank" class="btn btn-out">ТГ Канал</a>
+      <a href="connect.html?mode=Общий вход" class="btn">Играть</a>
+    </div>
+  </div>
+<div class="garland"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div></header><main><div class="hero" style="padding:10px 0 30px;">
+  <span class="badge">ЭНЦИКЛОПЕДИЯ СЕРВЕРА</span>
+  <h1>Подробно о <span>Режимах</span></h1>
+  <p class="sub">Изучи механику каждого режима GloryRise перед входом в бой</p>
+</div>
+<div class="grid">
+  <div class="card" id="zombie">
+    <div>
+      <span class="tag">Режим №1 • Хардкор</span>
+      <h3>Зомби против людей</h3>
+      <p>Жёсткий режим выживания на 10 игровых дней, где каждая смерть меняет твою сторону.</p>
+      <ul class="list">
+        <li><b>Цель людей:</b> продержаться все 10 дней, строить укрытия и отбиваться от орд.</li>
+        <li><b>Заражение:</b> если ты погибаешь — становишься зомби и охотишься на выживших.</li>
+        <li><b>Цель зомби:</b> уничтожить всех оставшихся людей до конца 10-го дня.</li>
+      </ul>
+    </div>
+    <a href="connect.html?mode=Зомби против людей" class="btn">Зайти на режим</a>
+  </div>
+
+  <div class="card" id="castle">
+    <div>
+      <span class="tag">Режим №2 • Осада</span>
+      <h3>Битва замков</h3>
+      <p>Масштабное командное сражение двух крепостей с защитой главного кристалла.</p>
+      <ul class="list">
+        <li><b>Две команды:</b> выбери сторону при старте и укрепляй оборону замка.</li>
+        <li><b>Сила Нексуса:</b> пока ваш Нексус цел, игроки возрождаются после смерти.</li>
+        <li><b>Финал:</b> если Нексус сломают, у каждого бойца остаётся всего <b>1 жизнь</b>!</li>
+      </ul>
+    </div>
+    <a href="connect.html?mode=Битва замков" class="btn">Зайти на режим</a>
+  </div>
+
+  <div class="card" id="ffa">
+    <div>
+      <span class="tag">Режим №3 • Арена</span>
+      <h3>FFA (Каждый сам за себя)</h3>
+      <p>Динамичная PvP-арена без лишних правил для отработки навыков боя.</p>
+      <ul class="list">
+        <li><b>Мгновенный бой:</b> выбери кит снаряжения и сражайся против всех.</li>
+        <li><b>Тренировка:</b> идеальная разминка перед крупными ивентами от <b>Yusa</b>.</li>
+      </ul>
+    </div>
+    <a href="connect.html?mode=FFA Арена" class="btn">Зайти на режим</a>
+  </div>
+</div></main><footer>
+  <div style="margin-bottom:10px;">
+    <a href="https://t.me/GloryRiseanotherworld" target="_blank" style="color:var(--red); text-decoration:none; font-weight:700; margin:0 12px;">📢 Telegram-канал сервера</a>
+    <a href="https://t.me/RAZZY_V3" target="_blank" style="color:#fda4af; text-decoration:none; font-weight:700; margin:0 12px;">💬 Telegram тех. админа (RAZZY)</a>
+  </div>
+  © 2026 <b>GloryRise</b> — IP: <b>anotherworld.minerent.io</b> | Владелец: <b>Yusa</b>
+</footer><canvas id="snow-canvas"></canvas>
+<script>
+(function(){
+  const c = document.getElementById('snow-canvas');
+  const ctx = c.getContext('2d');
+  let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
+  window.addEventListener('resize', () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
+  const flakes = Array.from({length: 85}, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    r: Math.random() * 2.8 + 1.2, d: Math.random() * 1.2 + 0.4, a: Math.random() * 6.28
+  }));
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+    ctx.beginPath();
+    for (const f of flakes) {
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      f.y += f.d; f.x += Math.sin(f.a += 0.015) * 0.6;
+      if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+    }
+    ctx.fill();
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body></html>

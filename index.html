@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>GloryRise — Официальный портал сервера</title><link rel='stylesheet' href='style.css'><link rel="icon" type="image/png" href="favicon.png"></head><body><header>
+  <div class="nav">
+    <a href="index.html" class="logo">🎄 Glory<span>Rise</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="modes.html">Режимы игры</a>
+      <a href="team.html">Команда</a>
+      <a href="rules.html">Правила</a>
+      <a href="shorts.html">▶️ GloryTube</a><a href="donate.html">Донат</a>
+    </nav>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="https://t.me/GloryRiseanotherworld" target="_blank" class="btn btn-out">ТГ Канал</a>
+      <a href="connect.html?mode=Общий вход" class="btn">Играть</a>
+    </div>
+  </div>
+<div class="garland"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div></header><main><div class="hero">
+  <div class="badge">❄️ НОВОГОДНИЙ СЕЗОН • ВЛАДЕЛЕЦ: YUSA ❄️</div>
+  <h1>Твоя история начинается на <span>GloryRise</span></h1>
+  <p class="sub">Хардкорное выживание против орды, тактические осады Нексуса и жаркие PvP-арены перед крупными ивентами.</p>
+  <div class="ip-box">
+    <span class="ip-code">anotherworld.minerent.io</span>
+    <a href="connect.html?mode=Быстрый старт" class="btn">Подключиться</a>
+  </div>
+  <div class="stat-row">
+    <div class="stat">Статус: <b id="srv-status">Онлайн</b></div>
+    <div class="stat">Версия: <b>Java 1.21.11</b></div>
+    <div class="stat">Режимов: <b>3</b></div>
+  </div>
+</div>
+
+<div class="ny-banner">
+  <span class="badge" style="margin-bottom:8px;">🎁 ПРАЗДНИЧНЫЙ ИВЕНТ ОТ YUSA И RAZZY</span>
+  <h2 style="font-size:28px; margin-bottom:6px;">До Нового Года на <span style="color:#fbbf24;">GloryRise</span> осталось:</h2>
+  <div class="timer-row">
+    <div class="t-box"><b id="ny-d">00</b><span>Дней</span></div>
+    <div class="t-box"><b id="ny-h">00</b><span>Часов</span></div>
+    <div class="t-box"><b id="ny-m">00</b><span>Минут</span></div>
+    <div class="t-box"><b id="ny-s">00</b><span>Секунд</span></div>
+  </div>
+  <p style="margin-top:16px; color:#fde68a; font-size:15px;">Вводи новогодний промокод в игре или при покупке доната: <b style="color:#fff; background:#e11d48; padding:3px 10px; border-radius:6px;">NEWYEAR</b></p>
+</div>
+<script>
+setInterval(function(){
+  const now = new Date();
+  const nextYear = new Date(now.getFullYear() + 1, 0, 1);
+  const diff = nextYear - now;
+  document.getElementById('ny-d').textContent = Math.floor(diff / 86400000);
+  document.getElementById('ny-h').textContent = Math.floor((diff / 3600000) % 24);
+  document.getElementById('ny-m').textContent = Math.floor((diff / 60000) % 60);
+  document.getElementById('ny-s').textContent = Math.floor((diff / 1000) % 60);
+}, 1000);
+</script><h2 style="text-align:center; font-size:34px; text-transform:uppercase;">Игровые <span>Режимы</span></h2>
+<div class="grid">
+  <div class="card">
+    <div>
+      <span class="tag">Хардкор • 10 дней</span>
+      <h3>Зомби против людей</h3>
+      <p>Проживи 10 игровых дней в хардкоре. Погибнешь — станешь зомби и пойдёшь охотиться на выживших людей.</p>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="connect.html?mode=Зомби против людей" class="btn" style="flex:1;">Зайти на режим</a>
+      <a href="modes.html#zombie" class="btn btn-out">Подробнее</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div>
+      <span class="tag">Командный PvP</span>
+      <h3>Битва замков</h3>
+      <p>Две команды и два Нексуса. Пока Нексус цел — ты возрождаешься. Если его сломают — остаётся только 1 жизнь.</p>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="connect.html?mode=Битва замков" class="btn" style="flex:1;">Зайти на режим</a>
+      <a href="modes.html#castle" class="btn btn-out">Подробнее</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div>
+      <span class="tag">Арена • Тренировка</span>
+      <h3>FFA</h3>
+      <p>Динамичная PvP-арена каждый сам за себя для разминки и подготовки перед крупными ивентами сервера.</p>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="connect.html?mode=FFA Арена" class="btn" style="flex:1;">Зайти на режим</a>
+      <a href="modes.html#ffa" class="btn btn-out">Подробнее</a>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:55px;">
+  <h2 style="text-align:center; font-size:34px; text-transform:uppercase; margin-bottom:8px;">Команда <span>GloryRise</span></h2>
+  <p class="sub" style="text-align:center;">Люди, которые создавали и развивают проект</p>
+  <div class="grid">
+    <div class="card" style="border-top:4px solid #f43f5e; text-align:center;">
+      <div>
+        <span class="tag" style="margin:0 auto 12px; background:rgba(244,63,94,0.22); color:#fda4af;">👑 Владелец</span>
+        <h3 style="font-size:26px;">Yusa</h3>
+        <p>Основатель и главный руководитель проекта GloryRise, организатор крупных ивентов.</p>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:4px solid var(--red); text-align:center;">
+      <div>
+        <span class="tag" style="margin:0 auto 12px;">⚙️ Тех. Админы</span>
+        <h3>Zar_official</h3>
+        <h3>bimorobot</h3>
+        <h3 style="margin-bottom:12px;">RAZZY_V3</h3>
+        <p>Настройка плагинов, разработка уникальных механик режимов и защита сервера от лагов.</p>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:4px solid #fb7185; text-align:center;">
+      <div>
+        <span class="tag" style="margin:0 auto 12px;">🏰 Билдеры</span>
+        <h3>Iwthecat</h3>
+        <h3 style="margin-bottom:12px;">Comm</h3>
+        <p>Строительство масштабных замков, PvP-арен для FFA и атмосферных локаций выживания.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+fetch('https://mcsrvstat.us')
+  .then(r => r.json())
+  .then(d => {
+    const el = document.getElementById('srv-status');
+    el.textContent = d.online ? ('Онлайн (' + d.players.online + '/' + d.players.max + ')') : 'Готов к запуску';
+  })
+  .catch(() => {});
+</script></main><footer>
+  <div style="margin-bottom:10px;">
+    <a href="https://t.me/GloryRiseanotherworld" target="_blank" style="color:var(--red); text-decoration:none; font-weight:700; margin:0 12px;">📢 Telegram-канал сервера</a>
+    <a href="https://t.me/RAZZY_V3" target="_blank" style="color:#fda4af; text-decoration:none; font-weight:700; margin:0 12px;">💬 Telegram тех. админа (RAZZY)</a>
+  </div>
+  © 2026 <b>GloryRise</b> — IP: <b>anotherworld.minerent.io</b> | Владелец: <b>Yusa</b>
+</footer><canvas id="snow-canvas"></canvas>
+<script>
+(function(){
+  const c = document.getElementById('snow-canvas');
+  const ctx = c.getContext('2d');
+  let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
+  window.addEventListener('resize', () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
+  const flakes = Array.from({length: 85}, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    r: Math.random() * 2.8 + 1.2, d: Math.random() * 1.2 + 0.4, a: Math.random() * 6.28
+  }));
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+    ctx.beginPath();
+    for (const f of flakes) {
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      f.y += f.d; f.x += Math.sin(f.a += 0.015) * 0.6;
+      if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+    }
+    ctx.fill();
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body></html>

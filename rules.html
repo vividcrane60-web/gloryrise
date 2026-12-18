@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>GloryRise</title><link rel='stylesheet' href='style.css'><link rel="icon" type="image/png" href="favicon.png"></head><body><header>
+  <div class="nav">
+    <a href="index.html" class="logo">🎄 Glory<span>Rise</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="modes.html">Режимы игры</a>
+      <a href="team.html">Команда</a>
+      <a href="rules.html">Правила</a>
+      <a href="shorts.html">▶️ GloryTube</a><a href="donate.html">Донат</a>
+    </nav>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="https://t.me/GloryRiseanotherworld" target="_blank" class="btn btn-out">ТГ Канал</a>
+      <a href="connect.html?mode=Общий вход" class="btn">Играть</a>
+    </div>
+  </div>
+<div class="garland"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div></header><main><div class="hero" style="padding:10px 0 30px;">
+  <span class="badge">КОДЕКС ЧЕСТИ</span>
+  <h1>Правила <span>GloryRise</span></h1>
+  <p class="sub">Соблюдение правил гарантирует честную игру для всех участников сервера</p>
+</div>
+<div class="grid">
+  <div class="card">
+    <div>
+      <span class="tag">Раздел 1</span>
+      <h3>Честная игра и ПО</h3>
+      <ul class="list">
+        <li>Запрещены любые читы, кликеры, X-Ray и стороннее ПО, дающее преимущество в PvP.</li>
+        <li>Запрещено использование багов карты и дюпов (сообщайте о них создателю <b>Yusa</b>).</li>
+        <li>Наказание за читы — перманентная блокировка аккаунта.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div>
+      <span class="tag">Раздел 2</span>
+      <h3>Командная игра и чат</h3>
+      <ul class="list">
+        <li>В «Битве замков» запрещено ломать постройки своей команды (тимгрифинг).</li>
+        <li>В «Зомби против людей» запрещён сговор между живыми людьми и зомби.</li>
+        <li>Уважай других игроков в чате, запрещена реклама сторонних серверов.</li>
+      </ul>
+    </div>
+  </div>
+</div></main><footer>
+  <div style="margin-bottom:10px;">
+    <a href="https://t.me/GloryRiseanotherworld" target="_blank" style="color:var(--red); text-decoration:none; font-weight:700; margin:0 12px;">📢 Telegram-канал сервера</a>
+    <a href="https://t.me/RAZZY_V3" target="_blank" style="color:#fda4af; text-decoration:none; font-weight:700; margin:0 12px;">💬 Telegram тех. админа (RAZZY)</a>
+  </div>
+  © 2026 <b>GloryRise</b> — IP: <b>anotherworld.minerent.io</b> | Владелец: <b>Yusa</b>
+</footer><canvas id="snow-canvas"></canvas>
+<script>
+(function(){
+  const c = document.getElementById('snow-canvas');
+  const ctx = c.getContext('2d');
+  let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
+  window.addEventListener('resize', () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
+  const flakes = Array.from({length: 85}, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    r: Math.random() * 2.8 + 1.2, d: Math.random() * 1.2 + 0.4, a: Math.random() * 6.28
+  }));
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+    ctx.beginPath();
+    for (const f of flakes) {
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      f.y += f.d; f.x += Math.sin(f.a += 0.015) * 0.6;
+      if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+    }
+    ctx.fill();
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body></html>
